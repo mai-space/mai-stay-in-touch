@@ -5,8 +5,12 @@ import 'package:uuid/uuid.dart';
 
 import '../../domain/days.dart';
 import '../../domain/suggestions.dart';
+import '../../sync/clock.dart';
 import '../app_database.dart';
 import '../settings.dart';
+import '../streams.dart';
+import 'family_repository.dart';
+import 'profile_repository.dart';
 
 const _uuid = Uuid();
 
@@ -92,12 +96,21 @@ class HistoryEntry {
   final Person? person;
 }
 
+/// Tagesvorschläge und Verlauf — immer die des aktiven Profils.
 class SuggestionRepository {
-  SuggestionRepository(this.db, {Random? random})
-    : _random = random ?? Random.secure();
+  SuggestionRepository(
+    this.db, {
+    Random? random,
+    ProfileRepository? profiles,
+    FamilyRepository? family,
+  }) : _random = random ?? Random.secure(),
+       profiles = profiles ?? ProfileRepository(db),
+       family = family ?? FamilyRepository(db, profiles: profiles);
 
   final AppDatabase db;
   final Random _random;
+  final ProfileRepository profiles;
+  final FamilyRepository family;
 
   Settings get _settings => Settings(db);
 
@@ -115,17 +128,32 @@ class SuggestionRepository {
 
   /// Fakten aller aktiven Kontakte aus dem Verlauf.
   Future<List<ContactFacts>> facts() async {
+    final pid = await profiles.activeId();
     final people = await (db.select(
       db.people,
-    )..where((t) => t.archived.equals(false))).get();
-    final events = await (db.select(
-      db.contactEvents,
-    )..orderBy([(t) => OrderingTerm(expression: t.at)])).get();
-    final suggestions = await db.select(db.dailySuggestions).get();
+    )..where((t) => t.archived.equals(false) & t.profileId.equals(pid))).get();
+    final mine = {for (final p in people) p.id};
+    final events = (await (db.select(db.contactEvents)
+          ..where((t) => t.deleted.equals(false))
+          ..orderBy([(t) => OrderingTerm(expression: t.at)]))
+        .get())
+        .where((e) => mine.contains(e.personId));
+    final suggestions = await (db.select(
+      db.dailySuggestions,
+    )..where((t) => t.profileId.equals(pid))).get();
 
     final last = <String, DateTime>{};
     for (final e in events) {
       if (e.kind != EventKind.declined) last[e.personId] = e.at;
+    }
+    // Familienkontakte: Kontakt durch jemand anderen aus der Familie zählt
+    // mit (sonst rufen alle am selben Tag bei Oma an).
+    final others = await family.lastByOthers(pid);
+    for (final p in people) {
+      final o = others[p.familyContactId];
+      if (o == null) continue;
+      final own = last[p.id];
+      if (own == null || o.at.isAfter(own)) last[p.id] = o.at;
     }
     final declines = <String, int>{};
     for (final e in events) {
@@ -165,14 +193,16 @@ class SuggestionRepository {
   }
 
   /// Gültiger Vorschlag für [day] (zuletzt angelegter).
-  Future<DailySuggestion?> current(DateTime day) =>
-      (db.select(db.dailySuggestions)
-            ..where((t) => t.day.equals(Days.key(day)))
+  Future<DailySuggestion?> current(DateTime day) async {
+    final pid = await profiles.activeId();
+    return (db.select(db.dailySuggestions)
+            ..where((t) => t.day.equals(Days.key(day)) & t.profileId.equals(pid))
             ..orderBy([
               (t) => OrderingTerm(expression: t.createdAt, mode: OrderingMode.desc),
             ])
             ..limit(1))
           .getSingleOrNull();
+  }
 
   Stream<void> changes() => db.tableUpdates(
     TableUpdateQuery.onAllTables([
@@ -180,6 +210,9 @@ class SuggestionRepository {
       db.contactEvents,
       db.dailySuggestions,
       db.localSettings,
+      db.profiles,
+      db.familyContacts,
+      db.familyEvents,
     ]),
   );
 
@@ -256,6 +289,8 @@ class SuggestionRepository {
       personId: personId,
       status: status,
       createdAt: now ?? DateTime.now(),
+      profileId: Value(await profiles.activeId()),
+      hubHlc: Value(stamp(db)),
     );
     await db.into(db.dailySuggestions).insert(row);
     return (await (db.select(
@@ -274,9 +309,13 @@ class SuggestionRepository {
   }) async {
     final t = now ?? DateTime.now();
     await db.transaction(() async {
+      final pid = await profiles.activeId();
       final rows = await (db.select(db.dailySuggestions)
             ..where(
-              (s) => s.day.equals(Days.key(day)) & s.personId.equals(personId),
+              (s) =>
+                  s.day.equals(Days.key(day)) &
+                  s.personId.equals(personId) &
+                  s.profileId.equals(pid),
             )
             ..orderBy([
               (s) => OrderingTerm(expression: s.createdAt, mode: OrderingMode.desc),
@@ -295,20 +334,42 @@ class SuggestionRepository {
       } else {
         await (db.update(db.dailySuggestions)
               ..where((s) => s.id.equals(suggestion!.id)))
-            .write(DailySuggestionsCompanion(status: Value(action.status)));
+            .write(
+              DailySuggestionsCompanion(
+                status: Value(action.status),
+                hubHlc: Value(stamp(db)),
+                hubNode: const Value(''),
+              ),
+            );
       }
-      await db
-          .into(db.contactEvents)
-          .insert(
-            ContactEventsCompanion.insert(
-              id: _uuid.v4(),
-              personId: personId,
-              kind: action.event,
-              at: t,
-              suggestionId: Value(suggestion.id),
-            ),
-          );
+      await _event(personId, action.event, t, suggestionId: suggestion.id);
     });
+  }
+
+  /// Neuer Eintrag im Verlauf (und bei Familienkontakten im Familienverlauf).
+  Future<void> _event(
+    String personId,
+    EventKind kind,
+    DateTime at, {
+    String? suggestionId,
+  }) async {
+    final row = ContactEventsCompanion.insert(
+      id: _uuid.v4(),
+      personId: personId,
+      kind: kind,
+      at: at,
+      suggestionId: Value(suggestionId),
+      hubHlc: Value(stamp(db)),
+    );
+    await db.into(db.contactEvents).insert(row);
+    final person = await (db.select(
+      db.people,
+    )..where((t) => t.id.equals(personId))).getSingleOrNull();
+    if (person == null) return;
+    final event = await (db.select(
+      db.contactEvents,
+    )..where((t) => t.id.equals(row.id.value))).getSingle();
+    await family.mirror(event, person);
   }
 
   /// „Jemand anderen“ bzw. „Trotzdem jemanden vorschlagen“: heutigen
@@ -322,9 +383,10 @@ class SuggestionRepository {
     if (stored != null && stored.status == SuggestionStatus.open) {
       await act(today, stored.personId, SuggestionAction.later, now: t);
     }
-    final todays = await (db.select(
-      db.dailySuggestions,
-    )..where((s) => s.day.equals(Days.key(today)))).get();
+    final pid = await profiles.activeId();
+    final todays = await (db.select(db.dailySuggestions)
+          ..where((s) => s.day.equals(Days.key(today)) & s.profileId.equals(pid)))
+        .get();
     final exclude = {for (final s in todays) s.personId};
     final facts = await this.facts();
     final id = Suggestions.draw(
@@ -340,30 +402,33 @@ class SuggestionRepository {
   }
 
   /// Von Hand: „Wir hatten Kontakt“ (z. B. getroffen, selbst angerufen).
-  Future<void> note(String personId, {DateTime? at}) => db
-      .into(db.contactEvents)
-      .insert(
-        ContactEventsCompanion.insert(
-          id: _uuid.v4(),
-          personId: personId,
-          kind: EventKind.noted,
-          at: at ?? DateTime.now(),
-        ),
-      );
+  Future<void> note(String personId, {DateTime? at}) =>
+      _event(personId, EventKind.noted, at ?? DateTime.now());
 
-  /// Verlauf, neueste zuerst.
-  Stream<List<HistoryEntry>> watchHistory({String? personId, int? limit}) {
-    final query = db.select(db.contactEvents)
-      ..orderBy([(t) => OrderingTerm(expression: t.at, mode: OrderingMode.desc)]);
-    if (personId != null) query.where((t) => t.personId.equals(personId));
-    if (limit != null) query.limit(limit);
-    return query.watch().asyncMap((events) async {
-      final people = {
-        for (final p in await db.select(db.people).get()) p.id: p,
-      };
-      return [for (final e in events) HistoryEntry(e, people[e.personId])];
-    });
-  }
+  /// Verlauf des aktiven Profils, neueste zuerst.
+  Stream<List<HistoryEntry>> watchHistory({String? personId, int? limit}) =>
+      switchMap(profiles.watchActiveId(), (pid) {
+        final query = db.select(db.contactEvents)
+          ..where((t) => t.deleted.equals(false))
+          ..orderBy([(t) => OrderingTerm(expression: t.at, mode: OrderingMode.desc)]);
+        if (personId != null) query.where((t) => t.personId.equals(personId));
+        if (personId == null) {
+          query.where(
+            (t) => t.personId.isInQuery(
+              db.selectOnly(db.people)
+                ..addColumns([db.people.id])
+                ..where(db.people.profileId.equals(pid)),
+            ),
+          );
+        }
+        if (limit != null) query.limit(limit);
+        return query.watch().asyncMap((events) async {
+          final people = {
+            for (final p in await db.select(db.people).get()) p.id: p,
+          };
+          return [for (final e in events) HistoryEntry(e, people[e.personId])];
+        });
+      });
 
   /// Eintrag löschen (Rückgängig); ein zugehöriger Vorschlag wird wieder
   /// offen.
@@ -371,22 +436,43 @@ class SuggestionRepository {
     final event = await (db.select(
       db.contactEvents,
     )..where((t) => t.id.equals(id))).getSingleOrNull();
-    if (event == null) return;
-    await (db.delete(db.contactEvents)..where((t) => t.id.equals(id))).go();
+    if (event == null || event.deleted) return;
+    // Grabstein statt Löschen, damit andere Geräte es mitbekommen.
+    await (db.update(db.contactEvents)..where((t) => t.id.equals(id))).write(
+      ContactEventsCompanion(
+        deleted: const Value(true),
+        hubHlc: Value(stamp(db)),
+        hubNode: const Value(''),
+      ),
+    );
+    await family.unmirror(id);
     final sid = event.suggestionId;
     if (sid != null) {
       await (db.update(db.dailySuggestions)..where((t) => t.id.equals(sid)))
-          .write(const DailySuggestionsCompanion(status: Value(SuggestionStatus.open)));
+          .write(
+            DailySuggestionsCompanion(
+              status: const Value(SuggestionStatus.open),
+              hubHlc: Value(stamp(db)),
+              hubNode: const Value(''),
+            ),
+          );
     }
   });
 
   /// Kontakte (Anrufe, Nachrichten, eingetragen) seit [since].
   Future<int> contactsSince(DateTime since) async {
+    final pid = await profiles.activeId();
     final rows = await (db.select(db.contactEvents)
           ..where(
             (t) =>
                 t.kind.isNotValue(EventKind.declined.index) &
-                t.at.isBiggerOrEqualValue(since),
+                t.deleted.equals(false) &
+                t.at.isBiggerOrEqualValue(since) &
+                t.personId.isInQuery(
+                  db.selectOnly(db.people)
+                    ..addColumns([db.people.id])
+                    ..where(db.people.profileId.equals(pid)),
+                ),
           ))
         .get();
     return rows.length;

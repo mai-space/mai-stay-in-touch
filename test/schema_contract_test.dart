@@ -57,4 +57,43 @@ void main() {
     final people = await db.select(db.people).get();
     expect(people.single.name, 'Alex Beispiel');
   });
+
+  test('Migration v1 → v2: Bestand gehört dem ersten Profil', () async {
+    final db = AppDatabase(NativeDatabase.memory(setup: (raw) {
+      final sql = File('test/migrations/v1.sql').readAsStringSync();
+      for (final statement in sql.split('---')) {
+        final body = statement
+            .split('\n')
+            .where((l) => !l.startsWith('--'))
+            .join('\n')
+            .trim();
+        if (body.isNotEmpty) raw.execute(body);
+      }
+      raw.execute(
+        'INSERT INTO people (id, name, phone, whatsapp, importance, archived, '
+        'created_at, updated_at) '
+        "VALUES ('p1', 'Alex Beispiel', '0171 1111111', 1, 3, 0, 0, 0)",
+      );
+      raw.execute(
+        'INSERT INTO contact_events (id, person_id, kind, at) '
+        "VALUES ('e1', 'p1', 0, 1760000000)",
+      );
+      raw.execute(
+        'INSERT INTO daily_suggestions (id, day, person_id, status, created_at) '
+        "VALUES ('s1', '2026-10-12', 'p1', 1, 1760000000)",
+      );
+      raw.execute('PRAGMA user_version = 1');
+    }));
+    addTearDown(db.close);
+    final profile = (await db.select(db.profiles).get()).single;
+    final person = (await db.select(db.people).get()).single;
+    expect(person.profileId, profile.id);
+    expect(person.phone, '0171 1111111');
+    expect(person.familyContactId, isNull);
+    final suggestion = (await db.select(db.dailySuggestions).get()).single;
+    expect(suggestion.profileId, profile.id);
+    final event = (await db.select(db.contactEvents).get()).single;
+    expect(event.deleted, isFalse);
+    expect(await db.select(db.hubAccounts).get(), isEmpty);
+  });
 }

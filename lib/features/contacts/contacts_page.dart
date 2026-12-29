@@ -8,8 +8,10 @@ import '../../domain/importance.dart';
 import '../../l10n/l10n.dart';
 import '../../widgets/common.dart';
 import '../../widgets/labels.dart';
+import '../../widgets/profiles.dart';
 import 'contact_detail_page.dart';
 import 'contact_form.dart';
+import 'family_widgets.dart';
 import 'import_page.dart';
 import 'triage_page.dart';
 
@@ -62,6 +64,7 @@ class _ContactsPageState extends State<ContactsPage> {
       appBar: AppBar(
         title: Text(l10n.tabContacts),
         actions: [
+          const ProfileButton(),
           IconButton(
             tooltip: l10n.triageTitle,
             icon: const Icon(Icons.sort),
@@ -87,7 +90,11 @@ class _ContactsPageState extends State<ContactsPage> {
             return const Center(child: CircularProgressIndicator());
           }
           if (all.isEmpty) {
-            return EmptyState(
+            return ListView(
+              children: [
+                const ProfileBar(),
+                const FamilyOffers(),
+                EmptyState(
               icon: Icons.contacts_outlined,
               title: l10n.contactsEmptyTitle,
               message: l10n.contactsEmptyText,
@@ -96,6 +103,8 @@ class _ContactsPageState extends State<ContactsPage> {
                 icon: const Icon(Icons.download),
                 label: Text(l10n.contactsImport),
               ),
+            ),
+              ],
             );
           }
           final counts = <Importance?, int>{};
@@ -117,6 +126,7 @@ class _ContactsPageState extends State<ContactsPage> {
           return ListView(
             padding: const EdgeInsets.only(bottom: 96),
             children: [
+              const ProfileBar(),
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
                 child: TextField(
@@ -157,6 +167,7 @@ class _ContactsPageState extends State<ContactsPage> {
                   child: Text(l10n.contactsNoMatch, textAlign: TextAlign.center),
                 ),
               for (final v in shown) _PersonTile(view: v),
+              const FamilyOffers(),
             ],
           );
         },

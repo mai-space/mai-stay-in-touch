@@ -21,6 +21,25 @@ abstract final class SettingKeys {
 
   /// Salz der täglichen Auslosung (pro Installation zufällig).
   static const drawSalt = 'draw_salt';
+
+  /// Aktives Profil („Für wen?“).
+  static const activeProfile = 'active_profile';
+
+  /// Eigenes Profil dieser Installation.
+  static const selfProfile = 'self_profile';
+
+  /// Hybride Uhr (`Hlc.last`) für den Abgleich.
+  static const hubClock = 'hub_clock';
+
+  /// Zeitpunkt des letzten erfolgreichen Abgleichs (Unix-Millis).
+  static const hubLastSync = 'hub_last_sync';
+
+  /// Familienname (`family/main` im `hub`-Familien-Space), mit hlc.
+  static const hubFamilyName = 'hub_family_name';
+  static const hubFamilyHlc = 'hub_family_hlc';
+
+  /// Gesprächsideen über die KI des Familienservers (Standard aus).
+  static const aiEnabled = 'ai_enabled';
 }
 
 /// Lesen/Schreiben der Einstellungen.

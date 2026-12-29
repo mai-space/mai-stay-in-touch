@@ -24,6 +24,13 @@ dependencies:
   share_plus: ^13.3.1
   mai_backup_format:
     path: packages/mai_backup_format
+  # Familienserver (Mai Hub): Ende-zu-Ende-verschlüsselter Sync, optional.
+  mai_hub_client:
+    git:
+      url: https://github.com/mai-space/app-hub.git
+      path: clients/dart/mai_hub_client
+      ref: main
+  qr_flutter: ^4.1.0
 
 dev_dependencies:
   flutter_test:

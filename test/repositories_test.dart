@@ -146,7 +146,9 @@ void main() {
       await suggestions.act(now, s.personId, SuggestionAction.whatsapp, now: now);
       final event = (await db.select(db.contactEvents).get()).single;
       await suggestions.deleteEvent(event.id);
-      expect(await db.select(db.contactEvents).get(), isEmpty);
+      // Grabstein statt Löschen (für den Abgleich).
+      expect((await db.select(db.contactEvents).get()).single.deleted, isTrue);
+      expect(await suggestions.watchHistory().first, isEmpty);
       expect((await suggestions.current(now))!.status, SuggestionStatus.open);
     });
 

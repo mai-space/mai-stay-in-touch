@@ -8,6 +8,7 @@ import '../../domain/days.dart';
 import '../../l10n/l10n.dart';
 import '../../widgets/common.dart';
 import '../../widgets/labels.dart';
+import '../../widgets/profiles.dart';
 import '../contacts/contacts_page.dart';
 
 /// Verlauf: Anrufe, Nachrichten, „Heute nicht“ und eingetragene Kontakte,
@@ -20,7 +21,10 @@ class HistoryPage extends StatelessWidget {
     final l10n = context.l10n;
     final s = context.services;
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.tabHistory)),
+      appBar: AppBar(
+        title: Text(l10n.tabHistory),
+        actions: const [ProfileButton()],
+      ),
       body: StreamBuilder<List<HistoryEntry>>(
         stream: s.suggestions.watchHistory(limit: 500),
         builder: (context, snapshot) {

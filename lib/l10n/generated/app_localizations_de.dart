@@ -278,6 +278,299 @@ class AppLocalizationsDe extends AppLocalizations {
   String get statsPeople => 'Verschiedene Personen (30 Tage)';
 
   @override
+  String get profileMe => 'Ich';
+
+  @override
+  String get profilesTitle => 'Profile';
+
+  @override
+  String get profilesIntro =>
+      'Jedes Profil hat eigene Kontakte, einen eigenen Tagesvorschlag und einen eigenen Verlauf – z. B. für Partner oder Kinder auf einem gemeinsamen Gerät. Mit Familienserver kennen alle Mai-Apps dieselben Profile.';
+
+  @override
+  String get profilesAdd => 'Profil hinzufügen';
+
+  @override
+  String get profileName => 'Name';
+
+  @override
+  String get profileKindAdult => 'Erwachsen';
+
+  @override
+  String get profileKindChild => 'Kind';
+
+  @override
+  String get profileRemove => 'Profil entfernen';
+
+  @override
+  String get profileRemoveText =>
+      'Die Kontakte dieses Profils werden archiviert. Der Verlauf bleibt erhalten.';
+
+  @override
+  String get profileSelf => 'Dein Profil';
+
+  @override
+  String get profileFamily => 'Aus der Familie';
+
+  @override
+  String get profileSwitch => 'Für wen?';
+
+  @override
+  String get profileManage => 'Profile verwalten';
+
+  @override
+  String get profileRename => 'Umbenennen';
+
+  @override
+  String get familyShare => 'Mit der Familie teilen';
+
+  @override
+  String get familyShareText =>
+      'Name ohne Nummer. Alle sehen, wann jemand zuletzt Kontakt hatte – so meldet sich nicht die ganze Familie am selben Tag.';
+
+  @override
+  String familyLastBy(String name, String when) {
+    return '$name hatte Kontakt: $when';
+  }
+
+  @override
+  String get familyOffered => 'Von der Familie geteilt';
+
+  @override
+  String get familyAdopt => 'Übernehmen';
+
+  @override
+  String get familyAdopted => 'Übernommen – trag noch eine Nummer ein.';
+
+  @override
+  String familySharedBy(String name) {
+    return 'geteilt von $name';
+  }
+
+  @override
+  String get hubTitle => 'Familienserver';
+
+  @override
+  String get hubIntro =>
+      'Optional: Mit eurem eigenen Mai-Hub-Server gleicht Ruf durch zwischen deinen Geräten ab und teilt Familienkontakte – Ende-zu-Ende verschlüsselt, der Server sieht nur verschlüsselte Daten. Telefonnummern verlassen deine Geräte nie in Richtung Familie.';
+
+  @override
+  String get hubNotConnected =>
+      'Nicht verbunden – alles bleibt auf diesem Gerät.';
+
+  @override
+  String get hubConnectNew => 'Neues Konto anlegen';
+
+  @override
+  String get hubConnectNewText =>
+      'Erstes Konto mit Einrichtungscode oder per Einladung der Familie';
+
+  @override
+  String get hubConnectPair => 'Mit anderer Mai-App verbinden';
+
+  @override
+  String get hubConnectPairText =>
+      'Kopplungslink aus einer anderen Mai-App oder einem anderen Gerät einfügen';
+
+  @override
+  String get hubConnectRecover => 'Konto wiederherstellen';
+
+  @override
+  String get hubConnectRecoverText => 'Mit dem Wiederherstellungsschlüssel';
+
+  @override
+  String get hubServer => 'Server-Adresse';
+
+  @override
+  String get hubServerHint => 'https://hub.example.org';
+
+  @override
+  String get hubHandle => 'Benutzername';
+
+  @override
+  String get hubHandleHint => 'Kleinbuchstaben, z. B. alex';
+
+  @override
+  String get hubSetupCode => 'Einrichtungscode (nur erstes Konto)';
+
+  @override
+  String get hubInvite => 'Einladungslink (maihub:1/invite…)';
+
+  @override
+  String get hubLink => 'Kopplungslink (maihub:1/link…)';
+
+  @override
+  String get hubRecoveryKey => 'Wiederherstellungsschlüssel';
+
+  @override
+  String get hubConnect => 'Verbinden';
+
+  @override
+  String get hubConnecting => 'Verbinde …';
+
+  @override
+  String get hubErrorServer => 'Unter dieser Adresse antwortet kein Mai Hub.';
+
+  @override
+  String get hubErrorProtocol =>
+      'Dieser Server spricht eine andere Protokollversion.';
+
+  @override
+  String get hubErrorLink => 'Der Link ist ungültig.';
+
+  @override
+  String hubErrorGeneric(String detail) {
+    return 'Das hat nicht geklappt: $detail';
+  }
+
+  @override
+  String hubConnectedAs(String handle) {
+    return 'Verbunden als $handle';
+  }
+
+  @override
+  String hubLastSync(String when) {
+    return 'Zuletzt abgeglichen: $when';
+  }
+
+  @override
+  String get hubNeverSynced => 'Noch nicht abgeglichen';
+
+  @override
+  String get hubSyncNow => 'Jetzt abgleichen';
+
+  @override
+  String get hubSyncing => 'Gleiche ab …';
+
+  @override
+  String get hubSyncError =>
+      'Abgleich fehlgeschlagen – wird später erneut versucht.';
+
+  @override
+  String get hubFingerprint => 'Dein Sicherheitscode';
+
+  @override
+  String get hubFingerprintText =>
+      'Vergleicht ihn beim Einladen mit dem Code, den das Familienmitglied sieht.';
+
+  @override
+  String get hubRecoverySetup => 'Wiederherstellungsschlüssel erstellen';
+
+  @override
+  String get hubRecoverySetupText =>
+      'Ohne ihn sind die Daten auf dem Server bei Verlust aller Geräte nicht mehr lesbar.';
+
+  @override
+  String get hubRecoveryShow =>
+      'Schreib diesen Schlüssel auf und bewahre ihn sicher auf. Er wird nur jetzt angezeigt.';
+
+  @override
+  String get hubPairOther => 'Andere Mai-App oder Gerät koppeln';
+
+  @override
+  String get hubPairOtherText =>
+      'Zeigt einen Kopplungslink – in der anderen App unter „Familienserver“ einfügen oder scannen.';
+
+  @override
+  String get hubLinkShow =>
+      'Nur für deine eigenen Geräte! Der Link gibt Zugriff auf dein Konto und gilt kurz.';
+
+  @override
+  String get hubCopy => 'Kopieren';
+
+  @override
+  String get hubCopied => 'Kopiert';
+
+  @override
+  String get hubFamily => 'Familie';
+
+  @override
+  String get hubNoFamily =>
+      'Noch keine Familie. Gründe eine oder tritt mit einer Einladung bei.';
+
+  @override
+  String get hubFamilyCreate => 'Familie gründen';
+
+  @override
+  String get hubFamilyName => 'Name der Familie';
+
+  @override
+  String get hubFamilyJoin => 'Mit Einladung beitreten';
+
+  @override
+  String get hubFamilyInvite => 'Familienmitglied einladen';
+
+  @override
+  String get hubFamilyInviteText =>
+      'Einmal gültig, 3 Tage. Das neue Mitglied scannt den Code in einer Mai-App oder fügt den Link ein.';
+
+  @override
+  String hubFamilyMembers(String names) {
+    return 'Mitglieder: $names';
+  }
+
+  @override
+  String get hubFamilyWaiting =>
+      'Warte auf Freigabe durch ein Familienmitglied – das passiert automatisch beim nächsten Abgleich auf dessen Gerät.';
+
+  @override
+  String get hubAiAllow => 'KI für Ruf durch in der Familie erlauben';
+
+  @override
+  String get hubIdentityChanged =>
+      'Der Sicherheitscode eines Familienmitglieds hat sich geändert. Das passiert bei einem neuen Konto – oder wenn jemand mitlesen will. Frag nach, bevor du bestätigst.';
+
+  @override
+  String get hubIdentityAccept => 'Neuen Code bestätigen';
+
+  @override
+  String get hubDisconnect => 'Verbindung trennen';
+
+  @override
+  String get hubDisconnectText =>
+      'Deine Daten bleiben auf diesem Gerät. Auf dem Server bleiben sie verschlüsselt, bis du das Konto dort löschst.';
+
+  @override
+  String get aiTitle => 'KI';
+
+  @override
+  String get aiEnable => 'Gesprächsideen mit KI';
+
+  @override
+  String get aiEnableText =>
+      'Über die KI eures Familienservers. Ohne Familienserver nicht verfügbar.';
+
+  @override
+  String get aiDisclosureTitle => 'Anfrage an den Familienserver';
+
+  @override
+  String get aiDisclosureText =>
+      'Für Gesprächsideen gehen die Zeit seit dem letzten Kontakt, die Wichtigkeit und deine Notiz zum Kontakt im Klartext an euren Familienserver. Name und Nummer nicht. Der Server speichert nichts davon.';
+
+  @override
+  String get aiAgree => 'Verstanden, einschalten';
+
+  @override
+  String get aiIdeas => 'Gesprächsideen';
+
+  @override
+  String get aiThinking => 'Ideen werden gesammelt … das kann etwas dauern.';
+
+  @override
+  String get aiUnavailable =>
+      'KI ist auf dem Familienserver nicht verfügbar oder für Ruf durch nicht freigegeben.';
+
+  @override
+  String get aiFailed => 'Keine Ideen bekommen. Versuch es später noch einmal.';
+
+  @override
+  String get aiHint => 'Vorschläge der KI – nimm, was passt.';
+
+  @override
+  String get settingsPrivacyHubText =>
+      'Alle Daten liegen verschlüsselt auf diesem Gerät. Kein Konto bei uns, keine Analyse. Netzverbindungen nur zu deinem eigenen Familienserver – und nur, wenn du ihn einträgst. Aus dem Adressbuch übernimmt die App nur Name und Nummer, und nur auf deinen Wunsch. Anrufe erkennt sie nicht selbst – gezählt wird, was du in der App antippst oder einträgst.';
+
+  @override
   String get importTitle => 'Kontakte importieren';
 
   @override

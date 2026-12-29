@@ -1,7 +1,7 @@
 # Ruf durch (mai-stay-in-touch)
 
-Jeden Tag ein Mensch, den du anrufen könntest — **lokal, ohne Konto**, auf
-Deutsch und Englisch. Gleiche Prinzipien und gleicher Stack wie die anderen
+Jeden Tag ein Mensch, den du anrufen könntest — **lokal zuerst**, optional
+mit dem eigenen Familienserver (Mai Hub), auf Deutsch und Englisch. Gleiche Prinzipien und gleicher Stack wie die anderen
 Mai-Apps (Haushalt, Budget, Ärzte, Fitness).
 
 > Erste Version (v0.1). Konzept und Roadmap: [`project-docs/KONZEPT.md`](project-docs/KONZEPT.md)
@@ -37,19 +37,41 @@ Mai-Apps (Haushalt, Budget, Ärzte, Fitness).
 - **Diskreter Modus:** Widget und Uhr zeigen nur Initialen.
 - **Daten:** verschlüsselte Sicherung `.mairuf` (Export/Import), Kontakte
   und Verlauf als CSV.
+- **Profile („Für wen?“):** jedes Profil hat eigene Kontakte, Tagesvorschlag
+  und Verlauf – z. B. Partner oder Kinder auf einem gemeinsamen Gerät.
+  Auswahl oben in jeder Ansicht. Mit Familienserver kennen alle Mai-Apps
+  dieselben Profile.
+- **Familienserver (optional):** Abgleich zwischen eigenen Geräten und
+  Mai-Apps über [Mai Hub](https://github.com/mai-space/app-hub),
+  Ende-zu-Ende verschlüsselt (Kryptosuite `mai-hub-1`). Familie gründen,
+  per QR-Code/Link einladen, Sicherheitscode vergleichen,
+  Wiederherstellungsschlüssel.
+- **Familienkontakte („Oma anrufen“):** einen Kontakt **ohne Nummer** mit
+  der Familie teilen; andere übernehmen ihn mit eigener Nummer. Alle sehen,
+  wer zuletzt Kontakt hatte, und die Auslosung berücksichtigt das – so ruft
+  nicht die ganze Familie am selben Tag an. „Heute nicht“ bleibt privat.
+- **Gesprächsideen mit KI (optional):** über das KI-Gateway des
+  Familienservers (z. B. Gemma 4), nur auf Tippen, Standard aus. Gesendet
+  werden nur Tage seit dem letzten Kontakt, Wichtigkeit und die eigene
+  Notiz – nie Name oder Nummer.
 
 ## Datenschutz
 
 - Alle Daten nur auf dem Gerät, Datenbank verschlüsselt (SQLite3 Multiple
   Ciphers), Schlüssel im Android Keystore bzw. iOS-Schlüsselbund.
-- Keine INTERNET-Berechtigung, kein Android-Backup, keine Analytics. Die App
-  telefoniert nicht selbst (keine Telefon-Berechtigung): Sie öffnet die
+- INTERNET nur für den optionalen Familienserver: Verbindungen
+  ausschließlich zur selbst eingetragenen Adresse, nur HTTPS, Inhalte
+  Ende-zu-Ende verschlüsselt (der Server sieht keine Namen oder Nummern).
+  Ohne Familienserver kein Netzverkehr. Kein Android-Backup, keine
+  Analytics. Die App telefoniert nicht selbst (keine Telefon-Berechtigung): Sie öffnet die
   Wähl-App bzw. WhatsApp mit der Nummer.
 - Uhr: Nur wenn auf einer gekoppelten Uhr die Uhr-App installiert ist, geht
   ein knapper Stand (Name bzw. Initialen, Tag, „zuletzt vor …“ — keine
   Nummern) an die Uhr. Ohne Uhr-App verlässt nichts das Telefon.
 - Weitergabe nur über die vom Nutzer erstellte, passwortgeschützte Sicherung
-  (AES-256-GCM / PBKDF2, `packages/mai_backup_format`).
+  (AES-256-GCM / PBKDF2, `packages/mai_backup_format`) oder den eigenen
+  Familienserver. Telefonnummern gehen nie in den Familien-Space; der
+  Anmeldestand am Server kommt nie in eine Sicherung.
 
 ## Entwicklung
 

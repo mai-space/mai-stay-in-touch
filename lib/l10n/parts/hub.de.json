@@ -1,0 +1,133 @@
+{
+  "profileMe": "Ich",
+  "profilesTitle": "Profile",
+  "profilesIntro": "Jedes Profil hat eigene Kontakte, einen eigenen Tagesvorschlag und einen eigenen Verlauf – z. B. für Partner oder Kinder auf einem gemeinsamen Gerät. Mit Familienserver kennen alle Mai-Apps dieselben Profile.",
+  "profilesAdd": "Profil hinzufügen",
+  "profileName": "Name",
+  "profileKindAdult": "Erwachsen",
+  "profileKindChild": "Kind",
+  "profileRemove": "Profil entfernen",
+  "profileRemoveText": "Die Kontakte dieses Profils werden archiviert. Der Verlauf bleibt erhalten.",
+  "profileSelf": "Dein Profil",
+  "profileFamily": "Aus der Familie",
+  "profileSwitch": "Für wen?",
+  "profileManage": "Profile verwalten",
+  "profileRename": "Umbenennen",
+  "familyShare": "Mit der Familie teilen",
+  "familyShareText": "Name ohne Nummer. Alle sehen, wann jemand zuletzt Kontakt hatte – so meldet sich nicht die ganze Familie am selben Tag.",
+  "familyLastBy": "{name} hatte Kontakt: {when}",
+  "@familyLastBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "familyOffered": "Von der Familie geteilt",
+  "familyAdopt": "Übernehmen",
+  "familyAdopted": "Übernommen – trag noch eine Nummer ein.",
+  "familySharedBy": "geteilt von {name}",
+  "@familySharedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hubTitle": "Familienserver",
+  "hubIntro": "Optional: Mit eurem eigenen Mai-Hub-Server gleicht Ruf durch zwischen deinen Geräten ab und teilt Familienkontakte – Ende-zu-Ende verschlüsselt, der Server sieht nur verschlüsselte Daten. Telefonnummern verlassen deine Geräte nie in Richtung Familie.",
+  "hubNotConnected": "Nicht verbunden – alles bleibt auf diesem Gerät.",
+  "hubConnectNew": "Neues Konto anlegen",
+  "hubConnectNewText": "Erstes Konto mit Einrichtungscode oder per Einladung der Familie",
+  "hubConnectPair": "Mit anderer Mai-App verbinden",
+  "hubConnectPairText": "Kopplungslink aus einer anderen Mai-App oder einem anderen Gerät einfügen",
+  "hubConnectRecover": "Konto wiederherstellen",
+  "hubConnectRecoverText": "Mit dem Wiederherstellungsschlüssel",
+  "hubServer": "Server-Adresse",
+  "hubServerHint": "https://hub.example.org",
+  "hubHandle": "Benutzername",
+  "hubHandleHint": "Kleinbuchstaben, z. B. alex",
+  "hubSetupCode": "Einrichtungscode (nur erstes Konto)",
+  "hubInvite": "Einladungslink (maihub:1/invite…)",
+  "hubLink": "Kopplungslink (maihub:1/link…)",
+  "hubRecoveryKey": "Wiederherstellungsschlüssel",
+  "hubConnect": "Verbinden",
+  "hubConnecting": "Verbinde …",
+  "hubErrorServer": "Unter dieser Adresse antwortet kein Mai Hub.",
+  "hubErrorProtocol": "Dieser Server spricht eine andere Protokollversion.",
+  "hubErrorLink": "Der Link ist ungültig.",
+  "hubErrorGeneric": "Das hat nicht geklappt: {detail}",
+  "@hubErrorGeneric": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "hubConnectedAs": "Verbunden als {handle}",
+  "@hubConnectedAs": {
+    "placeholders": {
+      "handle": {
+        "type": "String"
+      }
+    }
+  },
+  "hubLastSync": "Zuletzt abgeglichen: {when}",
+  "@hubLastSync": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "hubNeverSynced": "Noch nicht abgeglichen",
+  "hubSyncNow": "Jetzt abgleichen",
+  "hubSyncing": "Gleiche ab …",
+  "hubSyncError": "Abgleich fehlgeschlagen – wird später erneut versucht.",
+  "hubFingerprint": "Dein Sicherheitscode",
+  "hubFingerprintText": "Vergleicht ihn beim Einladen mit dem Code, den das Familienmitglied sieht.",
+  "hubRecoverySetup": "Wiederherstellungsschlüssel erstellen",
+  "hubRecoverySetupText": "Ohne ihn sind die Daten auf dem Server bei Verlust aller Geräte nicht mehr lesbar.",
+  "hubRecoveryShow": "Schreib diesen Schlüssel auf und bewahre ihn sicher auf. Er wird nur jetzt angezeigt.",
+  "hubPairOther": "Andere Mai-App oder Gerät koppeln",
+  "hubPairOtherText": "Zeigt einen Kopplungslink – in der anderen App unter „Familienserver“ einfügen oder scannen.",
+  "hubLinkShow": "Nur für deine eigenen Geräte! Der Link gibt Zugriff auf dein Konto und gilt kurz.",
+  "hubCopy": "Kopieren",
+  "hubCopied": "Kopiert",
+  "hubFamily": "Familie",
+  "hubNoFamily": "Noch keine Familie. Gründe eine oder tritt mit einer Einladung bei.",
+  "hubFamilyCreate": "Familie gründen",
+  "hubFamilyName": "Name der Familie",
+  "hubFamilyJoin": "Mit Einladung beitreten",
+  "hubFamilyInvite": "Familienmitglied einladen",
+  "hubFamilyInviteText": "Einmal gültig, 3 Tage. Das neue Mitglied scannt den Code in einer Mai-App oder fügt den Link ein.",
+  "hubFamilyMembers": "Mitglieder: {names}",
+  "@hubFamilyMembers": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "hubFamilyWaiting": "Warte auf Freigabe durch ein Familienmitglied – das passiert automatisch beim nächsten Abgleich auf dessen Gerät.",
+  "hubAiAllow": "KI für Ruf durch in der Familie erlauben",
+  "hubIdentityChanged": "Der Sicherheitscode eines Familienmitglieds hat sich geändert. Das passiert bei einem neuen Konto – oder wenn jemand mitlesen will. Frag nach, bevor du bestätigst.",
+  "hubIdentityAccept": "Neuen Code bestätigen",
+  "hubDisconnect": "Verbindung trennen",
+  "hubDisconnectText": "Deine Daten bleiben auf diesem Gerät. Auf dem Server bleiben sie verschlüsselt, bis du das Konto dort löschst.",
+  "aiTitle": "KI",
+  "aiEnable": "Gesprächsideen mit KI",
+  "aiEnableText": "Über die KI eures Familienservers. Ohne Familienserver nicht verfügbar.",
+  "aiDisclosureTitle": "Anfrage an den Familienserver",
+  "aiDisclosureText": "Für Gesprächsideen gehen die Zeit seit dem letzten Kontakt, die Wichtigkeit und deine Notiz zum Kontakt im Klartext an euren Familienserver. Name und Nummer nicht. Der Server speichert nichts davon.",
+  "aiAgree": "Verstanden, einschalten",
+  "aiIdeas": "Gesprächsideen",
+  "aiThinking": "Ideen werden gesammelt … das kann etwas dauern.",
+  "aiUnavailable": "KI ist auf dem Familienserver nicht verfügbar oder für Ruf durch nicht freigegeben.",
+  "aiFailed": "Keine Ideen bekommen. Versuch es später noch einmal.",
+  "aiHint": "Vorschläge der KI – nimm, was passt.",
+  "settingsPrivacyHubText": "Alle Daten liegen verschlüsselt auf diesem Gerät. Kein Konto bei uns, keine Analyse. Netzverbindungen nur zu deinem eigenen Familienserver – und nur, wenn du ihn einträgst. Aus dem Adressbuch übernimmt die App nur Name und Nummer, und nur auf deinen Wunsch. Anrufe erkennt sie nicht selbst – gezählt wird, was du in der App antippst oder einträgst."
+}

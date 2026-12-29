@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:drift/drift.dart' show Value;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mai_backup_format/mai_backup_format.dart';
 import 'package:mai_stay_in_touch/data/app_database.dart';
@@ -126,5 +127,28 @@ void main() {
       service.restoreFile(file.path, 'geheim123'),
       throwsA(isA<BackupException>()),
     );
+  });
+
+  test('Anmeldestand des Familienservers kommt nie in die Sicherung', () async {
+    await seed();
+    await db.into(db.hubAccounts).insert(
+      HubAccountsCompanion.insert(id: const Value(1), json: '{"geheim":"gerät-a"}'),
+    );
+    await db.into(db.hubRecords).insert(
+      HubRecordsCompanion.insert(spaceId: 'spc_1', collection: 'people', key: 'p1'),
+    );
+    final file = await service.createBackupFile('geheim123');
+    final contents = await BackupArchive.open(await file.readAsBytes(), 'geheim123');
+    final snap = '${tmp.path}/check.sqlite';
+    await File(snap).writeAsBytes(contents.database);
+    final raw = sqlite3.open(snap);
+    expect(raw.select('SELECT * FROM hub_accounts'), isEmpty);
+    expect(raw.select('SELECT * FROM hub_records'), isEmpty);
+    raw.close();
+
+    // Wiederherstellen behält die Anmeldung dieses Geräts, Sync-Stand neu.
+    await service.restoreFile(file.path, 'geheim123');
+    expect((await db.select(db.hubAccounts).get()).single.json, contains('gerät-a'));
+    expect(await db.select(db.hubRecords).get(), isEmpty);
   });
 }

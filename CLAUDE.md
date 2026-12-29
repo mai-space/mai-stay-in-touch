@@ -12,8 +12,17 @@ Konzept: `project-docs/KONZEPT.md`.
 - Keine echten Kontakte, Nummern oder Verläufe ins Repo (Sicherungen,
   Exporte, Screenshots). Testdaten frei erfunden („Alex“, „Sam“).
   `.gitignore` blockt `*.mairuf`, `*.csv`, `*.vcf` — nicht aufweichen.
-- Keine INTERNET-Berechtigung im Manifest, kein Android-Backup
-  (`allowBackup=false`, `data_extraction_rules.xml`), keine Analytics.
+- INTERNET **nur** für den optionalen Familienserver (Mai Hub, Repo
+  `mai-space/app-hub`): Verbindungen ausschließlich zur eingetragenen
+  Adresse (`HubService`), nur HTTPS im Release
+  (`network_security_config.xml`). Ohne eingetragenen Server kein
+  Netzverkehr. Kein Android-Backup (`allowBackup=false`,
+  `data_extraction_rules.xml`), keine Analytics.
+- Familien-Space bekommt **nie** Nummern: nur `family_contacts` (Name,
+  geteilt von) und `family_events` (wer, wann, wie; ohne „Heute nicht“).
+- KI nur über das Gateway des Familienservers, nur auf Tippen, Standard aus,
+  vorher Hinweis (`ai_enabled`). Gesendet wird `TalkIdeas.request` (ohne
+  Name/Nummer).
 - Nur `READ_CONTACTS` (lesen, auf Wunsch). Keine Telefon-Berechtigung:
   Anrufen nur über die Wähl-App (`ACTION_DIAL`), WhatsApp über `wa.me`.
 - Widget/Uhr bekommen keine Telefonnummern; im diskreten Modus nur
@@ -33,6 +42,17 @@ Konzept: `project-docs/KONZEPT.md`.
     am Ende erweitern — gespeichert wird der Index.
   - Danach: `dart run build_runner build --delete-conflicting-outputs` und
     `UPDATE_SCHEMA=1 flutter test test/schema_contract_test.dart`.
+- **Profile (`profiles`, `ProfileRepository`)** — Kontakte, Vorschläge und
+  Verlauf gehören dem aktiven Profil (`active_profile`). Profile liegen im
+  gemeinsamen `hub`-Bereich (Sammlung `profile`, Format Protokoll § 9);
+  unbekannte Felder in `extra` erhalten.
+- **Sync (`lib/sync/`)** — Sammlungen = Tabellennamen (nie umbenennen).
+  Jede lokale Änderung an `people`, `contact_events`, `daily_suggestions`,
+  `profiles`, `family_contacts`, `family_events` setzt `hub_hlc = stamp(db)`
+  und `hub_node = ''`; Löschen nur als Grabstein (`deleted`, bei `people`
+  `archived`). Sync-Stand je Space in `hub_records`. `hub_accounts`,
+  `hub_spaces`, `hub_records` nie in Sicherungen (`AppDatabase.hubTables`).
+  Test gegen echten Server: `test/hub_e2e_test.dart`.
 - **Auslosung (`lib/domain/suggestions.dart`)** — der Zufall ist je Tag fest
   (Datum + Salz der Installation). Änderungen an Gewichten verschieben
   künftige Vorschläge; bereits gezogene Tage stehen in `daily_suggestions`

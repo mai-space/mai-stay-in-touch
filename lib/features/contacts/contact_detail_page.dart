@@ -12,6 +12,8 @@ import '../../widgets/common.dart';
 import '../../widgets/labels.dart';
 import '../today/actions.dart';
 import 'contact_form.dart';
+import 'family_widgets.dart';
+import 'talk_ideas_sheet.dart';
 
 /// Ein Kontakt: Einordnung, Pause, Anrufen/WhatsApp, Notiz und Verlauf.
 class ContactDetailPage extends StatelessWidget {
@@ -70,6 +72,7 @@ class ContactDetailPage extends StatelessWidget {
               _Header(person: p),
               const SizedBox(height: 16),
               _ReachButtons(person: p),
+              TalkIdeasButton(person: p),
               SectionTitle(l10n.contactImportance),
               _ImportancePicker(person: p),
               SectionTitle(l10n.contactPause),
@@ -83,6 +86,8 @@ class ContactDetailPage extends StatelessWidget {
                   onChanged: (v) => s.people.update(p.id, whatsapp: Value(v)),
                 ),
               ),
+              const SizedBox(height: 12),
+              FamilyShareCard(person: p),
               SectionTitle(l10n.contactNote),
               _NoteField(person: p),
               SectionTitle(l10n.contactHistory),

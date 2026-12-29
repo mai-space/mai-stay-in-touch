@@ -278,6 +278,298 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statsPeople => 'Different people (30 days)';
 
   @override
+  String get profileMe => 'Me';
+
+  @override
+  String get profilesTitle => 'Profiles';
+
+  @override
+  String get profilesIntro =>
+      'Each profile has its own contacts, daily suggestion and history – e.g. for a partner or kids on a shared device. With a family server, all Mai apps share the same profiles.';
+
+  @override
+  String get profilesAdd => 'Add profile';
+
+  @override
+  String get profileName => 'Name';
+
+  @override
+  String get profileKindAdult => 'Adult';
+
+  @override
+  String get profileKindChild => 'Child';
+
+  @override
+  String get profileRemove => 'Remove profile';
+
+  @override
+  String get profileRemoveText =>
+      'This profile\'s contacts will be archived. The history is kept.';
+
+  @override
+  String get profileSelf => 'Your profile';
+
+  @override
+  String get profileFamily => 'From the family';
+
+  @override
+  String get profileSwitch => 'Who is this for?';
+
+  @override
+  String get profileManage => 'Manage profiles';
+
+  @override
+  String get profileRename => 'Rename';
+
+  @override
+  String get familyShare => 'Share with family';
+
+  @override
+  String get familyShareText =>
+      'Name without number. Everyone sees when someone was last in touch – so the whole family doesn\'t call on the same day.';
+
+  @override
+  String familyLastBy(String name, String when) {
+    return '$name was in touch: $when';
+  }
+
+  @override
+  String get familyOffered => 'Shared by your family';
+
+  @override
+  String get familyAdopt => 'Add';
+
+  @override
+  String get familyAdopted => 'Added – now add a number.';
+
+  @override
+  String familySharedBy(String name) {
+    return 'shared by $name';
+  }
+
+  @override
+  String get hubTitle => 'Family server';
+
+  @override
+  String get hubIntro =>
+      'Optional: with your own Mai Hub server, Ruf durch syncs between your devices and shares family contacts – end-to-end encrypted, the server only sees encrypted data. Phone numbers never go to your family.';
+
+  @override
+  String get hubNotConnected =>
+      'Not connected – everything stays on this device.';
+
+  @override
+  String get hubConnectNew => 'Create new account';
+
+  @override
+  String get hubConnectNewText =>
+      'First account with setup code, or with a family invitation';
+
+  @override
+  String get hubConnectPair => 'Connect with another Mai app';
+
+  @override
+  String get hubConnectPairText =>
+      'Paste a pairing link from another Mai app or device';
+
+  @override
+  String get hubConnectRecover => 'Restore account';
+
+  @override
+  String get hubConnectRecoverText => 'With your recovery key';
+
+  @override
+  String get hubServer => 'Server address';
+
+  @override
+  String get hubServerHint => 'https://hub.example.org';
+
+  @override
+  String get hubHandle => 'Username';
+
+  @override
+  String get hubHandleHint => 'Lowercase, e.g. alex';
+
+  @override
+  String get hubSetupCode => 'Setup code (first account only)';
+
+  @override
+  String get hubInvite => 'Invitation link (maihub:1/invite…)';
+
+  @override
+  String get hubLink => 'Pairing link (maihub:1/link…)';
+
+  @override
+  String get hubRecoveryKey => 'Recovery key';
+
+  @override
+  String get hubConnect => 'Connect';
+
+  @override
+  String get hubConnecting => 'Connecting …';
+
+  @override
+  String get hubErrorServer => 'No Mai Hub answers at this address.';
+
+  @override
+  String get hubErrorProtocol =>
+      'This server speaks a different protocol version.';
+
+  @override
+  String get hubErrorLink => 'The link is invalid.';
+
+  @override
+  String hubErrorGeneric(String detail) {
+    return 'That didn\'t work: $detail';
+  }
+
+  @override
+  String hubConnectedAs(String handle) {
+    return 'Connected as $handle';
+  }
+
+  @override
+  String hubLastSync(String when) {
+    return 'Last synced: $when';
+  }
+
+  @override
+  String get hubNeverSynced => 'Not synced yet';
+
+  @override
+  String get hubSyncNow => 'Sync now';
+
+  @override
+  String get hubSyncing => 'Syncing …';
+
+  @override
+  String get hubSyncError => 'Sync failed – will retry later.';
+
+  @override
+  String get hubFingerprint => 'Your safety code';
+
+  @override
+  String get hubFingerprintText =>
+      'Compare it with what your family member sees when inviting.';
+
+  @override
+  String get hubRecoverySetup => 'Create recovery key';
+
+  @override
+  String get hubRecoverySetupText =>
+      'Without it, the server data can\'t be read if you lose all devices.';
+
+  @override
+  String get hubRecoveryShow =>
+      'Write this key down and keep it safe. It\'s only shown now.';
+
+  @override
+  String get hubPairOther => 'Pair another Mai app or device';
+
+  @override
+  String get hubPairOtherText =>
+      'Shows a pairing link – paste or scan it in the other app under “Family server”.';
+
+  @override
+  String get hubLinkShow =>
+      'Only for your own devices! The link grants access to your account and expires soon.';
+
+  @override
+  String get hubCopy => 'Copy';
+
+  @override
+  String get hubCopied => 'Copied';
+
+  @override
+  String get hubFamily => 'Family';
+
+  @override
+  String get hubNoFamily =>
+      'No family yet. Create one or join with an invitation.';
+
+  @override
+  String get hubFamilyCreate => 'Create family';
+
+  @override
+  String get hubFamilyName => 'Family name';
+
+  @override
+  String get hubFamilyJoin => 'Join with invitation';
+
+  @override
+  String get hubFamilyInvite => 'Invite family member';
+
+  @override
+  String get hubFamilyInviteText =>
+      'Single use, 3 days. The new member scans the code in a Mai app or pastes the link.';
+
+  @override
+  String hubFamilyMembers(String names) {
+    return 'Members: $names';
+  }
+
+  @override
+  String get hubFamilyWaiting =>
+      'Waiting for a family member to grant access – happens automatically the next time their device syncs.';
+
+  @override
+  String get hubAiAllow => 'Allow AI for Ruf durch in the family';
+
+  @override
+  String get hubIdentityChanged =>
+      'A family member\'s safety code changed. That happens with a new account – or if someone tries to listen in. Ask before you confirm.';
+
+  @override
+  String get hubIdentityAccept => 'Confirm new code';
+
+  @override
+  String get hubDisconnect => 'Disconnect';
+
+  @override
+  String get hubDisconnectText =>
+      'Your data stays on this device. It stays encrypted on the server until you delete the account there.';
+
+  @override
+  String get aiTitle => 'AI';
+
+  @override
+  String get aiEnable => 'Conversation ideas with AI';
+
+  @override
+  String get aiEnableText =>
+      'Uses your family server\'s AI. Not available without a family server.';
+
+  @override
+  String get aiDisclosureTitle => 'Request to your family server';
+
+  @override
+  String get aiDisclosureText =>
+      'For conversation ideas, the time since the last contact, the importance and your note go in plain text to your family server. Name and number don\'t. The server stores none of it.';
+
+  @override
+  String get aiAgree => 'Got it, turn on';
+
+  @override
+  String get aiIdeas => 'Conversation ideas';
+
+  @override
+  String get aiThinking => 'Gathering ideas … this can take a while.';
+
+  @override
+  String get aiUnavailable =>
+      'AI isn\'t available on the family server or not allowed for Ruf durch.';
+
+  @override
+  String get aiFailed => 'No ideas this time. Try again later.';
+
+  @override
+  String get aiHint => 'AI suggestions – take what fits.';
+
+  @override
+  String get settingsPrivacyHubText =>
+      'All data is stored encrypted on this device. No account with us, no analytics. Network connections only to your own family server – and only if you add one. From your address book, the app only takes name and number, and only if you want. It doesn\'t detect calls – it counts what you tap or log in the app.';
+
+  @override
   String get importTitle => 'Import contacts';
 
   @override

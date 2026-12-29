@@ -8,6 +8,7 @@ import '../../l10n/l10n.dart';
 import '../../widgets/common.dart';
 import '../../widgets/labels.dart';
 import '../../widgets/live.dart';
+import '../../widgets/profiles.dart';
 import '../contacts/contacts_page.dart';
 import '../settings/settings_page.dart';
 import 'actions.dart';
@@ -51,6 +52,7 @@ class TodayPage extends StatelessWidget {
       appBar: AppBar(
         title: Text(l10n.appTitle),
         actions: [
+          const ProfileButton(),
           IconButton(
             tooltip: l10n.settingsTitle,
             icon: const Icon(Icons.settings_outlined),
@@ -66,6 +68,7 @@ class TodayPage extends StatelessWidget {
         builder: (context, data) => ListView(
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
           children: [
+            const ProfileBar(padding: EdgeInsets.symmetric(vertical: 4)),
             if (data.total == 0)
               EmptyState(
                 icon: Icons.contacts_outlined,

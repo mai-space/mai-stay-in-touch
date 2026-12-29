@@ -1,11 +1,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
-    <!-- Bewusst keine INTERNET-Berechtigung: Kontakte und Verlauf verlassen
-         das Gerät nur über eine vom Nutzer erstellte, verschlüsselte
-         Sicherung (und an die eigene Uhr, falls dort die Uhr-App installiert
-         ist). Auch aus Bibliotheken (Play-Dienste) nicht übernehmen.
+    <!-- INTERNET nur für den optionalen Familienserver (Mai Hub): Die App
+         verbindet sich ausschließlich mit der vom Nutzer eingetragenen
+         Adresse, Ende-zu-Ende verschlüsselt. Ohne eingetragenen Server gibt
+         es keinerlei Netzverkehr. Keine Analyse, keine Play-Dienste.
          Angerufen wird über die Wähl-App, WhatsApp über deren App. -->
-    <uses-permission android:name="android.permission.INTERNET" tools:node="remove"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
     <!-- Import aus dem Adressbuch (nur lesen, nur auf Wunsch). -->
     <uses-permission android:name="android.permission.READ_CONTACTS"/>
     <!-- Täglicher Vorschlag als lokale Benachrichtigung. -->
@@ -17,7 +17,9 @@
         android:icon="@mipmap/ic_launcher"
         android:allowBackup="false"
         android:fullBackupContent="false"
-        android:dataExtractionRules="@xml/data_extraction_rules">
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:usesCleartextTraffic="false"
+        android:networkSecurityConfig="@xml/network_security_config">
         <receiver
             android:exported="false"
             android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver" />

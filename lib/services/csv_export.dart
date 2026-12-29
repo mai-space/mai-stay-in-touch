@@ -37,9 +37,10 @@ abstract final class CsvExport {
     final people = {
       for (final p in await db.select(db.people).get()) p.id: p.name,
     };
-    final events = await (db.select(
-      db.contactEvents,
-    )..orderBy([(t) => OrderingTerm(expression: t.at)])).get();
+    final events = await (db.select(db.contactEvents)
+          ..where((t) => t.deleted.equals(false))
+          ..orderBy([(t) => OrderingTerm(expression: t.at)]))
+        .get();
     final date = DateFormat('yyyy-MM-dd HH:mm');
     return encode([
       header,

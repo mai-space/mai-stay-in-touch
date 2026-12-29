@@ -3,7 +3,10 @@ import 'package:uuid/uuid.dart';
 
 import '../../domain/days.dart';
 import '../../domain/importance.dart';
+import '../../sync/clock.dart';
 import '../app_database.dart';
+import '../streams.dart';
+import 'profile_repository.dart';
 
 const _uuid = Uuid();
 
@@ -50,15 +53,18 @@ class PersonView {
   final EventKind? lastKind;
 }
 
+/// Kontakte — immer die des aktiven Profils.
 class PeopleRepository {
-  PeopleRepository(this.db);
+  PeopleRepository(this.db, {ProfileRepository? profiles})
+    : profiles = profiles ?? ProfileRepository(db);
 
   final AppDatabase db;
+  final ProfileRepository profiles;
 
   /// Alle aktiven Kontakte (alphabetisch) mit letztem Kontakt.
-  Stream<List<PersonView>> watchAll() {
+  Stream<List<PersonView>> watchAll() => switchMap(profiles.watchActiveId(), (pid) {
     final people = (db.select(db.people)
-          ..where((t) => t.archived.equals(false))
+          ..where((t) => t.archived.equals(false) & t.profileId.equals(pid))
           ..orderBy([(t) => OrderingTerm(expression: t.name.collate(Collate.noCase))]))
         .watch();
     return people.asyncMap((list) async {
@@ -68,10 +74,14 @@ class PeopleRepository {
           PersonView(p, lastContact: last[p.id]?.$1, lastKind: last[p.id]?.$2),
       ];
     });
-  }
+  });
 
-  Future<List<Person>> active() =>
-      (db.select(db.people)..where((t) => t.archived.equals(false))).get();
+  Future<List<Person>> active() async {
+    final pid = await profiles.activeId();
+    return (db.select(db.people)
+          ..where((t) => t.archived.equals(false) & t.profileId.equals(pid)))
+        .get();
+  }
 
   Stream<Person?> watch(String id) =>
       (db.select(db.people)..where((t) => t.id.equals(id))).watchSingleOrNull();
@@ -80,16 +90,27 @@ class PeopleRepository {
       (db.select(db.people)..where((t) => t.id.equals(id))).getSingleOrNull();
 
   /// Noch nicht eingeordnete Kontakte (für „Einordnen“).
-  Stream<List<Person>> watchUnrated() =>
-      (db.select(db.people)
-            ..where((t) => t.archived.equals(false) & t.importance.isNull())
-            ..orderBy([(t) => OrderingTerm(expression: t.name.collate(Collate.noCase))]))
-          .watch();
+  Stream<List<Person>> watchUnrated() => switchMap(
+    profiles.watchActiveId(),
+    (pid) => (db.select(db.people)
+          ..where(
+            (t) =>
+                t.archived.equals(false) &
+                t.importance.isNull() &
+                t.profileId.equals(pid),
+          )
+          ..orderBy([(t) => OrderingTerm(expression: t.name.collate(Collate.noCase))]))
+        .watch(),
+  );
 
   /// Letzter Kontakt je Person (Anruf, Nachricht, eingetragen).
   Future<Map<String, (DateTime, EventKind)>> lastContacts() async {
     final rows = await (db.select(db.contactEvents)
-          ..where((t) => t.kind.isNotValue(EventKind.declined.index))
+          ..where(
+            (t) =>
+                t.kind.isNotValue(EventKind.declined.index) &
+                t.deleted.equals(false),
+          )
           ..orderBy([(t) => OrderingTerm(expression: t.at)]))
         .get();
     return {for (final e in rows) e.personId: (e.at, e.kind)};
@@ -101,10 +122,11 @@ class PeopleRepository {
   Future<ImportResult> import(List<DeviceContact> contacts, {DateTime? now}) {
     final t = now ?? DateTime.now();
     return db.transaction(() async {
+      final pid = await profiles.activeId();
       final existing = {
         for (final p in await (db.select(
           db.people,
-        )..where((t) => t.systemId.isNotNull())).get())
+        )..where((t) => t.systemId.isNotNull() & t.profileId.equals(pid))).get())
           p.systemId!: p,
       };
       var added = 0;
@@ -126,6 +148,8 @@ class PeopleRepository {
                   phone: Value(phone),
                   createdAt: t,
                   updatedAt: t,
+                  profileId: Value(pid),
+                  hubHlc: Value(stamp(db)),
                 ),
               );
           seen.add(c.systemId);
@@ -141,6 +165,8 @@ class PeopleRepository {
                     name: Value(c.name),
                     phone: Value(newPhone),
                     updatedAt: Value(t),
+                    hubHlc: Value(stamp(db)),
+                    hubNode: const Value(''),
                   ),
                 );
             updated++;
@@ -153,21 +179,27 @@ class PeopleRepository {
   }
 
   /// Systemschlüssel, die schon in der App sind (auch entfernte).
-  Future<Set<String>> knownSystemIds() async => {
-    for (final p in await (db.select(
-      db.people,
-    )..where((t) => t.systemId.isNotNull())).get())
-      p.systemId!,
-  };
+  Future<Set<String>> knownSystemIds() async {
+    final pid = await profiles.activeId();
+    return {
+      for (final p in await (db.select(
+        db.people,
+      )..where((t) => t.systemId.isNotNull() & t.profileId.equals(pid))).get())
+        p.systemId!,
+    };
+  }
 
   Future<String> add({
     required String name,
     String? phone,
     Importance? importance,
     DateTime? now,
+    String? profileId,
+    String? familyContactId,
   }) async {
     final t = now ?? DateTime.now();
     final id = _uuid.v4();
+    final pid = profileId ?? await profiles.activeId();
     await db
         .into(db.people)
         .insert(
@@ -178,6 +210,9 @@ class PeopleRepository {
             importance: Value(importance),
             createdAt: t,
             updatedAt: t,
+            profileId: Value(pid),
+            familyContactId: Value(familyContactId),
+            hubHlc: Value(stamp(db)),
           ),
         );
     return id;
@@ -191,6 +226,7 @@ class PeopleRepository {
     Value<Importance?> importance = const Value.absent(),
     Value<DateTime?> pausedUntil = const Value.absent(),
     Value<String?> note = const Value.absent(),
+    Value<String?> familyContactId = const Value.absent(),
   }) => (db.update(db.people)..where((t) => t.id.equals(id))).write(
     PeopleCompanion(
       name: name,
@@ -199,7 +235,10 @@ class PeopleRepository {
       importance: importance,
       pausedUntil: pausedUntil,
       note: note,
+      familyContactId: familyContactId,
       updatedAt: Value(DateTime.now()),
+      hubHlc: Value(stamp(db)),
+      hubNode: const Value(''),
     ),
   );
 
@@ -221,14 +260,18 @@ class PeopleRepository {
         PeopleCompanion(
           archived: const Value(true),
           updatedAt: Value(DateTime.now()),
+          hubHlc: Value(stamp(db)),
+          hubNode: const Value(''),
         ),
       );
 
   /// Zählt eingeordnete (vorschlagbare) Kontakte je Wichtigkeit.
-  Stream<Map<Importance?, int>> watchCounts() =>
-      (db.select(db.people)..where((t) => t.archived.equals(false)))
-          .watch()
-          .map((list) {
+  Stream<Map<Importance?, int>> watchCounts() => switchMap(
+    profiles.watchActiveId(),
+    (pid) => (db.select(db.people)
+          ..where((t) => t.archived.equals(false) & t.profileId.equals(pid)))
+        .watch(),
+  ).map((list) {
             final out = <Importance?, int>{};
             for (final p in list) {
               out[p.importance] = (out[p.importance] ?? 0) + 1;

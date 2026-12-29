@@ -5,7 +5,9 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
 import '../data/app_database.dart';
+import '../data/repositories/family_repository.dart';
 import '../data/repositories/people_repository.dart';
+import '../data/repositories/profile_repository.dart';
 import '../data/repositories/suggestion_repository.dart';
 import '../data/settings.dart';
 import '../domain/phone.dart';
@@ -14,6 +16,7 @@ import '../services/daily_notifications.dart';
 import '../services/device_contacts.dart';
 import '../services/launcher.dart';
 import '../services/pending_actions.dart';
+import '../sync/hub_service.dart';
 
 /// Ergebnis einer Reaktion auf einen Vorschlag.
 enum ActionOutcome { done, noNumber, launchFailed }
@@ -21,19 +24,36 @@ enum ActionOutcome { done, noNumber, launchFailed }
 /// Alle Dienste der App an einem Ort (ohne zusätzliches State-Paket).
 class AppServices {
   AppServices(
-    this.db, {
-    this.launcher = const Launcher(),
-    this.contacts = const DeviceContacts(),
-  }) : settings = Settings(db),
-       people = PeopleRepository(db),
-       suggestions = SuggestionRepository(db),
-       notifications = DailyNotifications(db),
-       widgets = HomeWidgets(db);
+    AppDatabase db, {
+    Launcher launcher = const Launcher(),
+    DeviceContacts contacts = const DeviceContacts(),
+  }) : this._(db, ProfileRepository(db), launcher, contacts);
+
+  AppServices._(this.db, this.profiles, this.launcher, this.contacts)
+    : settings = Settings(db),
+      people = PeopleRepository(db, profiles: profiles),
+      family = FamilyRepository(db, profiles: profiles),
+      suggestions = SuggestionRepository(db, profiles: profiles),
+      hub = HubService(db, profiles: profiles, deviceName: _deviceName()),
+      notifications = DailyNotifications(db),
+      widgets = HomeWidgets(db);
+
+  static String _deviceName() {
+    if (kIsWeb) return 'Ruf durch';
+    try {
+      return 'Ruf durch · ${Platform.operatingSystem}';
+    } catch (_) {
+      return 'Ruf durch';
+    }
+  }
 
   final AppDatabase db;
   final Settings settings;
+  final ProfileRepository profiles;
   final PeopleRepository people;
+  final FamilyRepository family;
   final SuggestionRepository suggestions;
+  final HubService hub;
   final DailyNotifications notifications;
   final HomeWidgets widgets;
   final Launcher launcher;
@@ -127,6 +147,7 @@ class AppServices {
   Future<void> dispose() async {
     _rescheduleTimer?.cancel();
     await _sub?.cancel();
+    hub.dispose();
     await widgets.dispose();
     await notifications.dispose();
     await db.close();

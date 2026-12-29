@@ -113,6 +113,137 @@
   "statsWeek": "Last 7 days",
   "statsMonth": "Last 30 days",
   "statsPeople": "Different people (30 days)",
+  "profileMe": "Me",
+  "profilesTitle": "Profiles",
+  "profilesIntro": "Each profile has its own contacts, daily suggestion and history – e.g. for a partner or kids on a shared device. With a family server, all Mai apps share the same profiles.",
+  "profilesAdd": "Add profile",
+  "profileName": "Name",
+  "profileKindAdult": "Adult",
+  "profileKindChild": "Child",
+  "profileRemove": "Remove profile",
+  "profileRemoveText": "This profile's contacts will be archived. The history is kept.",
+  "profileSelf": "Your profile",
+  "profileFamily": "From the family",
+  "profileSwitch": "Who is this for?",
+  "profileManage": "Manage profiles",
+  "profileRename": "Rename",
+  "familyShare": "Share with family",
+  "familyShareText": "Name without number. Everyone sees when someone was last in touch – so the whole family doesn't call on the same day.",
+  "familyLastBy": "{name} was in touch: {when}",
+  "@familyLastBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "familyOffered": "Shared by your family",
+  "familyAdopt": "Add",
+  "familyAdopted": "Added – now add a number.",
+  "familySharedBy": "shared by {name}",
+  "@familySharedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hubTitle": "Family server",
+  "hubIntro": "Optional: with your own Mai Hub server, Ruf durch syncs between your devices and shares family contacts – end-to-end encrypted, the server only sees encrypted data. Phone numbers never go to your family.",
+  "hubNotConnected": "Not connected – everything stays on this device.",
+  "hubConnectNew": "Create new account",
+  "hubConnectNewText": "First account with setup code, or with a family invitation",
+  "hubConnectPair": "Connect with another Mai app",
+  "hubConnectPairText": "Paste a pairing link from another Mai app or device",
+  "hubConnectRecover": "Restore account",
+  "hubConnectRecoverText": "With your recovery key",
+  "hubServer": "Server address",
+  "hubServerHint": "https://hub.example.org",
+  "hubHandle": "Username",
+  "hubHandleHint": "Lowercase, e.g. alex",
+  "hubSetupCode": "Setup code (first account only)",
+  "hubInvite": "Invitation link (maihub:1/invite…)",
+  "hubLink": "Pairing link (maihub:1/link…)",
+  "hubRecoveryKey": "Recovery key",
+  "hubConnect": "Connect",
+  "hubConnecting": "Connecting …",
+  "hubErrorServer": "No Mai Hub answers at this address.",
+  "hubErrorProtocol": "This server speaks a different protocol version.",
+  "hubErrorLink": "The link is invalid.",
+  "hubErrorGeneric": "That didn't work: {detail}",
+  "@hubErrorGeneric": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "hubConnectedAs": "Connected as {handle}",
+  "@hubConnectedAs": {
+    "placeholders": {
+      "handle": {
+        "type": "String"
+      }
+    }
+  },
+  "hubLastSync": "Last synced: {when}",
+  "@hubLastSync": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "hubNeverSynced": "Not synced yet",
+  "hubSyncNow": "Sync now",
+  "hubSyncing": "Syncing …",
+  "hubSyncError": "Sync failed – will retry later.",
+  "hubFingerprint": "Your safety code",
+  "hubFingerprintText": "Compare it with what your family member sees when inviting.",
+  "hubRecoverySetup": "Create recovery key",
+  "hubRecoverySetupText": "Without it, the server data can't be read if you lose all devices.",
+  "hubRecoveryShow": "Write this key down and keep it safe. It's only shown now.",
+  "hubPairOther": "Pair another Mai app or device",
+  "hubPairOtherText": "Shows a pairing link – paste or scan it in the other app under “Family server”.",
+  "hubLinkShow": "Only for your own devices! The link grants access to your account and expires soon.",
+  "hubCopy": "Copy",
+  "hubCopied": "Copied",
+  "hubFamily": "Family",
+  "hubNoFamily": "No family yet. Create one or join with an invitation.",
+  "hubFamilyCreate": "Create family",
+  "hubFamilyName": "Family name",
+  "hubFamilyJoin": "Join with invitation",
+  "hubFamilyInvite": "Invite family member",
+  "hubFamilyInviteText": "Single use, 3 days. The new member scans the code in a Mai app or pastes the link.",
+  "hubFamilyMembers": "Members: {names}",
+  "@hubFamilyMembers": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "hubFamilyWaiting": "Waiting for a family member to grant access – happens automatically the next time their device syncs.",
+  "hubAiAllow": "Allow AI for Ruf durch in the family",
+  "hubIdentityChanged": "A family member's safety code changed. That happens with a new account – or if someone tries to listen in. Ask before you confirm.",
+  "hubIdentityAccept": "Confirm new code",
+  "hubDisconnect": "Disconnect",
+  "hubDisconnectText": "Your data stays on this device. It stays encrypted on the server until you delete the account there.",
+  "aiTitle": "AI",
+  "aiEnable": "Conversation ideas with AI",
+  "aiEnableText": "Uses your family server's AI. Not available without a family server.",
+  "aiDisclosureTitle": "Request to your family server",
+  "aiDisclosureText": "For conversation ideas, the time since the last contact, the importance and your note go in plain text to your family server. Name and number don't. The server stores none of it.",
+  "aiAgree": "Got it, turn on",
+  "aiIdeas": "Conversation ideas",
+  "aiThinking": "Gathering ideas … this can take a while.",
+  "aiUnavailable": "AI isn't available on the family server or not allowed for Ruf durch.",
+  "aiFailed": "No ideas this time. Try again later.",
+  "aiHint": "AI suggestions – take what fits.",
+  "settingsPrivacyHubText": "All data is stored encrypted on this device. No account with us, no analytics. Network connections only to your own family server – and only if you add one. From your address book, the app only takes name and number, and only if you want. It doesn't detect calls – it counts what you tap or log in the app.",
   "importTitle": "Import contacts",
   "importIntro": "Choose whom to add. Only name and phone number are taken over – encrypted, only on this device.",
   "importSelectAll": "Select all",

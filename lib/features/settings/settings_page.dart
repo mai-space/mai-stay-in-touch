@@ -8,7 +8,10 @@ import '../../services/daily_notifications.dart';
 import '../../widgets/common.dart';
 import '../../widgets/labels.dart';
 import '../contacts/contacts_page.dart';
+import '../../sync/hub_service.dart';
 import 'backup_section.dart';
+import 'hub_page.dart';
+import 'profiles_page.dart';
 
 /// Einstellungen: Benachrichtigung, Vorschlagstage, WhatsApp-Vorwahl,
 /// Diskretion, Kontakte und Daten.
@@ -131,6 +134,47 @@ class SettingsPage extends StatelessWidget {
                   ],
                 ),
               ),
+              SectionTitle(l10n.profilesTitle),
+              Card(
+                child: ListTile(
+                  leading: const Icon(Icons.people_alt_outlined),
+                  title: Text(l10n.profileManage),
+                  subtitle: Text(l10n.profilesIntro, maxLines: 2, overflow: TextOverflow.ellipsis),
+                  onTap: () => openProfiles(context),
+                ),
+              ),
+              SectionTitle(l10n.hubTitle),
+              Card(
+                child: ValueListenableBuilder<HubStatus>(
+                  valueListenable: s.hub.status,
+                  builder: (context, hub, _) => Column(
+                    children: [
+                      ListTile(
+                        leading: Icon(
+                          hub.connected ? Icons.cloud_done_outlined : Icons.cloud_off_outlined,
+                        ),
+                        title: Text(l10n.hubTitle),
+                        subtitle: Text(
+                          hub.connected ? l10n.hubConnectedAs(hub.handle) : l10n.hubNotConnected,
+                        ),
+                        onTap: () => openHub(context),
+                      ),
+                      SwitchListTile(
+                        secondary: const Icon(Icons.auto_awesome_outlined),
+                        title: Text(l10n.aiEnable),
+                        subtitle: Text(l10n.aiEnableText),
+                        value: hub.connected && map.flag(SettingKeys.aiEnabled),
+                        onChanged: !hub.connected
+                            ? null
+                            : (v) async {
+                                if (v && !await _aiDisclosure(context)) return;
+                                await s.settings.setFlag(SettingKeys.aiEnabled, v);
+                              },
+                      ),
+                    ],
+                  ),
+                ),
+              ),
               SectionTitle(l10n.settingsData),
               const PaddedCard(child: BackupSection()),
               SectionTitle(l10n.settingsPrivacy),
@@ -143,7 +187,7 @@ class SettingsPage extends StatelessWidget {
                       color: Theme.of(context).colorScheme.primary,
                     ),
                     const SizedBox(width: 12),
-                    Expanded(child: Text(l10n.settingsPrivacyText)),
+                    Expanded(child: Text(l10n.settingsPrivacyHubText)),
                   ],
                 ),
               ),
@@ -152,6 +196,30 @@ class SettingsPage extends StatelessWidget {
         },
       ),
     );
+  }
+
+  /// Einmal erklären, was an den Familienserver geht (CLIENT-GUIDE § 8).
+  Future<bool> _aiDisclosure(BuildContext context) async {
+    final l10n = context.l10n;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        icon: const Icon(Icons.auto_awesome_outlined),
+        title: Text(l10n.aiDisclosureTitle),
+        content: Text(l10n.aiDisclosureText),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(l10n.commonCancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(l10n.aiAgree),
+          ),
+        ],
+      ),
+    );
+    return ok ?? false;
   }
 
   Future<void> _editCountryCode(BuildContext context) async {

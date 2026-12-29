@@ -36,7 +36,10 @@ Future<void> _start() async {
     runApp(_KeyUnavailableApp(onRetry: _start));
     return;
   }
-  runApp(RufDurchApp(services: AppServices(database)));
+  final services = AppServices(database);
+  await services.profiles.activeId(); // legt beim ersten Start „Ich“ an
+  await services.hub.load();
+  runApp(RufDurchApp(services: services));
   if (databaseOpenStatus.value?.unreadableCopy != null) {
     WidgetsBinding.instance.addPostFrameCallback((_) => _showUnreadableData());
   }

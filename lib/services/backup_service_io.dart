@@ -55,6 +55,11 @@ class BackupService {
       await _db.customStatement('ATTACH DATABASE ? AS snap', [snapshot]);
       try {
         await _db.customStatement("PRAGMA snap.rekey = ''");
+        // Anmeldestand und Sync-Stand des Familienservers gehören nie in
+        // eine Sicherung (sonst teilen zwei Geräte einen Geräteschlüssel).
+        for (final t in _db.hubTables) {
+          await _db.customStatement('DELETE FROM snap."${t.actualTableName}"');
+        }
       } finally {
         await _db.customStatement('DETACH DATABASE snap');
       }
@@ -130,7 +135,11 @@ class BackupService {
   }
 
   Future<void> _replaceData(String restorePath) async {
-    final tables = _db.allTables.toList();
+    // Familienserver-Tabellen bleiben die dieses Geräts (siehe unten).
+    final hub = {for (final t in _db.hubTables) t.actualTableName};
+    final tables = _db.allTables
+        .where((t) => !hub.contains(t.actualTableName))
+        .toList();
     // KEY '': Sicherungs-DB ist unverschlüsselt (sonst gälte der Geräteschlüssel).
     await _db.customStatement("ATTACH DATABASE ? AS bk KEY ''", [
       restorePath,
@@ -148,6 +157,10 @@ class BackupService {
             'INSERT INTO main."$name" ($columns) SELECT $columns FROM bk."$name"',
           );
         }
+        // Wiederhergestellte Daten neu mit dem Server abgleichen: alles
+        // erneut abholen, eigene Zeilen gelten als ausstehend.
+        await _db.customStatement('DELETE FROM hub_records');
+        await _db.customStatement('UPDATE hub_spaces SET cursor = 0');
       });
     } finally {
       await _db.customStatement('DETACH DATABASE bk');

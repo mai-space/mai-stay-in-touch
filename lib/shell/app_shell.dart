@@ -42,6 +42,8 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
       s.watchForNotifications();
       s.scheduleNotifications();
       _startPendingTimer();
+      // Familienserver nur, wenn eingetragen (sonst kein Netzverkehr).
+      if (s.hub.connected) s.hub.start();
     });
   }
 
@@ -61,8 +63,10 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
       case AppLifecycleState.resumed:
         _refresh();
         _startPendingTimer();
+        if (s.hub.connected) s.hub.start();
       case AppLifecycleState.paused:
         _pendingTimer?.cancel();
+        s.hub.stop();
         // „Heute/Morgen“ aktuell halten.
         s.widgets.publish().catchError((_) {});
       default:
