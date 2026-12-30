@@ -112,7 +112,7 @@ const _unrated = [
 ];
 
 /// Legt die Beispieldaten an; liefert die ID der heutigen Person.
-Future<String> _seed(AppServices s, DateTime now) async {
+Future<String> _seed(AppServices s, DateTime now, {String lang = 'de'}) async {
   final db = s.db;
   final today = Days.of(now);
   final ids = <String, String>{};
@@ -160,7 +160,7 @@ Future<String> _seed(AppServices s, DateTime now) async {
   }
   await s.people.update(
     ids['Oma Hilde']!,
-    note: const Value('Sonntags nach dem Mittagessen'),
+    note: Value(lang == 'de' ? 'Sonntags nach dem Mittagessen' : 'Sundays after lunch'),
   );
   // Heutiger Vorschlag: fest, damit das Bild stabil bleibt.
   final pick = ids['Sam Muster']!;
@@ -175,6 +175,23 @@ Future<String> _seed(AppServices s, DateTime now) async {
           createdAt: now,
         ),
       );
+  // Zweites Profil und ein Familienkontakt: „Oma Hilde“ ist mit der
+  // Familie geteilt, das andere Profil hatte vor zwei Tagen Kontakt.
+  final me = await s.profiles.activeId();
+  final partner = await s.profiles.add(name: 'Jamie');
+  final fid = await s.family.share(ids['Oma Hilde']!);
+  await db
+      .into(db.familyEvents)
+      .insert(
+        FamilyEventsCompanion.insert(
+          id: 'family-1',
+          familyContactId: fid,
+          profileId: partner,
+          kind: EventKind.called,
+          at: Days.add(today, -2).add(const Duration(hours: 17, minutes: 30)),
+        ),
+      );
+  await s.profiles.setActive(me);
   await s.settings.set(SettingKeys.onboarded, '1');
   return pick;
 }
@@ -229,7 +246,7 @@ void main() {
       final key = GlobalKey();
       final services = AppServices(testDb());
       await tester.runAsync(() async {
-        await _seed(services, DateTime.now());
+        await _seed(services, DateTime.now(), lang: lang);
         if (unrated) {
           for (final (name, phone) in _unrated) {
             await services.people.add(name: name, phone: phone);
@@ -275,6 +292,29 @@ void main() {
       final key = await start(tester);
       await _tap(tester, find.byTooltip(l10n.settingsTitle));
       await _shoot(tester, key, '$dir/07_settings.png');
+
+      await tester.scrollUntilVisible(
+        find.text(l10n.hubNotConnected),
+        200,
+        scrollable: find.byType(Scrollable).last,
+      );
+      await _tap(tester, find.text(l10n.hubNotConnected));
+      await _shoot(tester, key, '$dir/09_hub.png');
+      await _finish(tester);
+    });
+
+    testWidgets('Store: Familie ($lang)', skip: !_enabled, (tester) async {
+      final key = await start(tester);
+      await _tap(tester, find.text(l10n.tabContacts).last);
+      await tester.enterText(find.byType(TextField).last, 'Oma');
+      await _wait(tester);
+      await _tap(tester, find.text('Oma Hilde').last);
+      await tester.scrollUntilVisible(
+        find.text(l10n.familyShare),
+        200,
+        scrollable: find.byType(Scrollable).last,
+      );
+      await _shoot(tester, key, '$dir/08_family.png');
       await _finish(tester);
     });
   }

@@ -19,10 +19,16 @@ PRAKTISCH
 • Diskreter Modus: Widget und Uhr zeigen nur Initialen.
 • Die App lernt aus deinem eigenen Verlauf: Wer oft „Heute nicht“ bekommt, kommt seltener, bis ihr wieder Kontakt hattet.
 
+PROFILE UND FAMILIE
+• Profile („Für wen?“): Jedes Profil hat eigene Kontakte, einen eigenen Tagesvorschlag und einen eigenen Verlauf – etwa für Partner oder Kinder auf einem gemeinsamen Gerät.
+• Familienkontakte: Teile „Oma“ mit der Familie – nur den Namen, nie die Nummer. Alle sehen, wer zuletzt Kontakt hatte, und die Auslosung berücksichtigt das. So ruft nicht die ganze Familie am selben Tag an. „Heute nicht“ bleibt privat.
+• Optionaler Familienserver: Mit eurem eigenen, selbst betriebenen Mai Hub gleicht Ruf durch zwischen deinen Geräten und den anderen Mai-Apps ab – Ende-zu-Ende verschlüsselt, der Server sieht keine Namen und keine Nummern. Familie gründen, per QR-Code einladen, Sicherheitscode vergleichen.
+• Gesprächsideen mit KI (optional, Standard aus): über die KI eures Familienservers, nur auf Tippen. Gesendet werden nur Tage seit dem letzten Kontakt, Wichtigkeit und deine Notiz – nie Name oder Nummer.
+
 DEINE DATEN BLEIBEN BEI DIR
-• Kein Konto, keine Cloud, keine Werbung, keine Analyse.
-• Die App hat keine Internet-Berechtigung.
+• Kein Konto bei uns, keine Cloud, keine Werbung, keine Analyse.
 • Alle Daten liegen verschlüsselt auf deinem Gerät.
+• Ins Netz geht die App nur, wenn du einen eigenen Familienserver einträgst – und dann nur zu dieser Adresse, nur über HTTPS. Ohne Familienserver gibt es keinerlei Netzverkehr.
 • Die App telefoniert nicht selbst und liest keine Anruflisten. Gezählt wird nur, was du in der App antippst oder einträgst.
 • Sicherung als passwortgeschützte, verschlüsselte Datei – für ein neues Handy oder zur Vorsorge. Kontakte und Verlauf auch als Tabelle (CSV) exportierbar.
 

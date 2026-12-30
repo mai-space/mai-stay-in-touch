@@ -1,1 +1,1 @@
-Erste Version: jeden Tag ein Vorschlag, wen du anrufen könntest – mit Benachrichtigung, Widget und Wear-OS-Kachel. Alles lokal und verschlüsselt.
+Neu: Profile für die ganze Familie, Familienkontakte ohne Nummern („Wer hat Oma zuletzt angerufen?“), optionaler Abgleich über euren eigenen Familienserver (Ende-zu-Ende verschlüsselt) und Gesprächsideen mit KI – Standard aus, ohne Name oder Nummer. Ohne Familienserver bleibt alles wie bisher nur auf dem Gerät.

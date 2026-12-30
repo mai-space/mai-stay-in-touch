@@ -15,13 +15,14 @@ Englisch über *Übersetzungen verwalten* die Sprache „Englisch“ hinzufügen
 | `de/full-description.txt`, `en/…` | Vollständige Beschreibung | max. 4000 Zeichen |
 | `icon-512.png` | App-Symbol | 512 × 512 PNG |
 | `de/feature-graphic.png`, `en/…` | Vorstellungsgrafik | 1024 × 500 PNG |
-| `de/screenshots/*.png`, `en/…` | Screenshots für Smartphones | 1080 × 1920, 7 Stück |
+| `de/screenshots/*.png`, `en/…` | Screenshots für Smartphones | 1080 × 1920, 9 Stück (max. 8 je Gerätetyp, siehe unten) |
 | `de/release-notes.txt`, `en/…` | Release → Versionshinweise | max. 500 Zeichen |
 | `permissions.md` | Rückfragen zu Berechtigungen / Datensicherheit | – |
 
 Die Screenshots in der Reihenfolge der Dateinamen hochladen (01 zuerst):
 Heute · Kontakte · Einordnen · Kontaktseite · Verlauf · Einrichtung ·
-Einstellungen.
+Einstellungen · Familienkontakt · Familienserver. Google Play erlaubt
+höchstens 8 Smartphone-Screenshots: am ehesten `06_onboarding` weglassen.
 
 Die Datenschutzerklärung entsteht separat (Projektordner
 `play-store/`), hier liegt nur der Store-Eintrag.
@@ -31,10 +32,21 @@ Die Datenschutzerklärung entsteht separat (Projektordner
 - **Wear OS:** Beschreibung und Versionshinweise erwähnen Kachel und
   Komplikation der Uhr-App. Wird die Wear-APK nicht mit veröffentlicht,
   den Punkt „Wear OS“ in beiden Beschreibungen streichen.
-- **Datensicherheit:** Die App überträgt nichts vom Gerät (keine
-  INTERNET-Berechtigung). Kontaktdaten werden nur lokal verarbeitet; einzig
-  die eigene gekoppelte Uhr bekommt – falls die Uhr-App installiert ist –
-  Name bzw. Initialen des Tagesvorschlags (keine Nummern).
+- **Datensicherheit:** Ohne eingetragenen Familienserver überträgt die App
+  nichts vom Gerät. INTERNET dient ausschließlich dem optionalen, selbst
+  betriebenen Mai Hub (nur die eingetragene Adresse, nur HTTPS): Der
+  Abgleich ist Ende-zu-Ende verschlüsselt, in den Familien-Space gehen nie
+  Telefonnummern. Die KI-Gesprächsideen (Standard aus, nur auf Tippen)
+  schicken Tage seit dem letzten Kontakt, Wichtigkeit und die eigene Notiz
+  im Klartext an das KI-Gateway dieses Servers, der nichts speichert. Die
+  gekoppelte Uhr bekommt – falls die Uhr-App installiert ist – Name bzw.
+  Initialen des Tagesvorschlags (keine Nummern). Antworten für den
+  Datensicherheits-Fragebogen: Projektordner `play-store/ruf-durch/play-console.md`.
+- **Screenshots:** Die Beispieldaten haben zwei Profile („Ich“, „Jamie“),
+  damit die Profil-Auswahl oben zu sehen ist, und einen mit der Familie
+  geteilten Kontakt („Oma Hilde“, `08_family`). `09_hub` zeigt die Seite
+  Familienserver ohne Verbindung; Gesprächsideen (nur mit verbundenem
+  Server) sind nicht abgebildet.
 
 ## Wie die Bilder entstehen
 

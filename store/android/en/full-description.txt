@@ -19,10 +19,16 @@ HANDY EXTRAS
 • Discreet mode: widget and watch show initials only.
 • Learns from your own history: someone who often gets “Not today” comes up less until you are back in touch.
 
+PROFILES AND FAMILY
+• Profiles (“Who is this for?”): each profile has its own contacts, daily suggestion and history – for a partner or children on a shared device, for example.
+• Family contacts: share “Grandma” with your family – the name only, never the number. Everyone sees who was last in touch, and the daily pick takes that into account, so the whole family doesn’t call on the same day. “Not today” stays private.
+• Optional family server: with your own self-hosted Mai Hub, Ruf durch syncs between your devices and the other Mai apps – end-to-end encrypted, the server sees no names and no numbers. Create a family, invite by QR code, compare safety codes.
+• Conversation ideas with AI (optional, off by default): via your family server’s AI, only when you tap. Only the days since you last spoke, the importance and your own note are sent – never a name or number.
+
 YOUR DATA STAYS WITH YOU
-• No account, no cloud, no ads, no analytics.
-• The app has no internet permission.
+• No account with us, no cloud, no ads, no analytics.
 • All data is stored encrypted on your device.
+• The app only goes online if you enter your own family server – and then only to that address, only over HTTPS. Without a family server there is no network traffic at all.
 • The app doesn’t place calls itself and doesn’t read your call log. It only counts what you tap or log in the app.
 • Backup as a password-protected, encrypted file – for a new phone or just in case. Contacts and history can also be exported as a spreadsheet (CSV).
 

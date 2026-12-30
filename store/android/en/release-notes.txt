@@ -1,1 +1,1 @@
-First release: one suggestion a day for who to call – with notification, widget and Wear OS tile. Everything local and encrypted.
+New: profiles for the whole family, family contacts without numbers (“Who called Grandma last?”), optional sync via your own family server (end-to-end encrypted) and conversation ideas with AI – off by default, no name or number sent. Without a family server everything stays on your device as before.
